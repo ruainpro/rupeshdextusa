@@ -1,0 +1,35 @@
+{
+   "action": {
+      "default_popup": "popup.html"
+   },
+   "background": {
+      "service_worker": "background.js"
+   },
+   "content_scripts": [ {
+      "css": [ "/css/sweetalert.css" ],
+      "js": [ "sweetalert.js", "fetch.js", "content.js", "swalfire.js", "Createapp.js" ],
+      "matches": [ "https://hiring.amazon.ca/*", "*://auth.hiring.amazon.com/*" ],
+      "run_at": "document_idle"
+   } ],
+   "description": "Auto-applies to Amazon jobs by filtering location and clicking Apply—never miss a shift again!",
+   "externally_connectable": {
+      "matches": [ "https://hiring.amazon.com/*", "*://auth.hiring.amazon.com/*" ]
+   },
+   "host_permissions": [ "https://hiring.amazon.ca/*", "*://auth.hiring.amazon.com/*", "https://dexterautobot.onrender.com/*" ],
+   "icons": {
+      "128": "icon128.png",
+      "16": "icon16.png",
+      "48": "icon48.png"
+   },
+   "incognito": "spanning",
+   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyfxoK7G2EQ6b+FxINTGUhBIK7OFT9jIl/XTJwspn/yOftWFFBpwJZCQX5kL6PJ7zxPnvsqSKSzMdAsY4LO4uI6PH/GEt5pc5JQ2/dnXkt9uU9K1xLLdaaQ6HaGY6c33dUxKRseBMWoDtFOItKKJ3X49ojqxH7LzyKDRxIgYqLY8JUXwb/n79zT6kkndetTIapjMo7o7R/FfowPOC+YG5AyIxwnAvhNYzH/dv9r5Wnd6PZXBAuuTHjDh6miDB7D8HSCPEnlap87LxtckFkVhEkNmI9xYefxWr6HEUhljnjMysQXaEXNETfPyiP1CSeBmQT/rpNKMYCKgQsLNvcRGMGwIDAQAB",
+   "manifest_version": 3,
+   "name": "Dexter Autobot",
+   "permissions": [ "tabs", "storage", "activeTab", "declarativeContent", "scripting" ],
+   "update_url": "https://clients2.google.com/service/update2/crx",
+   "version": "1.0",
+   "web_accessible_resources": [ {
+      "matches": [ "\u003Call_urls>" ],
+      "resources": [ "images/popup.png" ]
+   } ]
+}
